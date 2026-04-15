@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Citizenship in Agriculture | Educazione Civica 4PA</title>
+<!-- Nuovi font: Poppins per i titoli (più moderno e tech) e DM Sans per il corpo del testo -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;0,600;0,700;0,800;1,600&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Palette Vivace e Moderna */
+    --bg: #f8fafc; /* Sfondo principale grigio chiarissimo */
+    --bg-dots: #cbd5e1; /* Colore dei puntini di sfondo */
+    --bg-surface: #ffffff; /* Sfondo card e box */
+    
+    --primary: #10b981; /* Verde smeraldo vibrante (Agricoltura/Tech) */
+    --primary-dark: #059669;
+    --primary-light: #d1fae5;
+    
+    --secondary: #3b82f6; /* Blu tech */
+    --secondary-light: #dbeafe;
+    
+    --accent: #f59e0b; /* Ambra/Giallo per evidenziare */
+    --accent-light: #fef3c7;
+    
+    --danger: #ef4444; /* Rosso per rischi */
+    --danger-light: #fee2e2;
+    
+    --text: #0f172a; /* Testo principale scuro (ottima leggibilità) */
+    --muted: #475569; /* Testo secondario */
+    --border: #e2e8f0;
+    
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    --shadow-hover: 0 20px 25px -5px rgba(16, 185, 129, 0.15), 0 10px 10px -5px rgba(16, 185, 129, 0.04);
+  }
+  
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  
+  body {
+    background-color: var(--bg);
+    /* Pattern a puntini stile "tech" per lo sfondo */
+    background-image: radial-gradient(var(--bg-dots) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4, .nav-brand, .card-title, .pillar-name, .section-title {
+    font-family: 'Poppins', sans-serif;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 65px;
+    box-shadow: var(--shadow-sm);
+  }
+  .nav-brand {
+    color: var(--primary-dark);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex; gap: 1.5rem; list-style: none;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--secondary); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 88vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    overflow: hidden;
+    /* Gradiente vivace per l'intestazione */
+    background: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+    color: white;
+  }
+  /* Overlay geometrico trasparente */
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 40%, transparent 80%);
+  }
+  .hero-content { position: relative; max-width: 850px; z-index: 2; }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(4px);
+    padding: 0.4rem 1.2rem;
+    border-radius: 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.3);
+    animation: fadeUp .6s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #ffffff;
+    animation: fadeUp .7s .1s ease both;
+    margin-bottom: 0.8rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #fef08a; /* Giallo brillante */
+  }
+  .hero-sub {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    animation: fadeUp .7s .2s ease both;
+    margin-bottom: 2.2rem;
+  }
+  .hero-meta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-badge {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    backdrop-filter: blur(4px);
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: rgba(255, 255, 255, 0.8); font-size: 1.8rem;
+    font-weight: bold;
+    z-index: 2;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  section { padding: 5rem 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin-bottom: 0.4rem;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .section-title-it {
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+  }
+  p { margin-bottom: 1.2rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── TERM BADGE (bilingual) ── */
+  .term {
+    display: inline-block;
+    background: var(--accent-light);
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #b45309;
+    cursor: help;
+    transition: all .2s;
+  }
+  .term:hover { background: #fde68a; transform: translateY(-1px); }
+  .term-it {
+    display: inline-block;
+    background: var(--primary-light);
+    border: 1px solid #a7f3d0;
+    border-radius: 6px;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary-dark);
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    transition: all .3s ease;
+    box-shadow: var(--shadow-sm);
+    position: relative; 
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    transform: scaleX(0); transition: transform .4s ease;
+    transform-origin: left;
+  }
+  .card:hover { 
+    transform: translateY(-6px); 
+    box-shadow: var(--shadow-hover); 
+    border-color: var(--primary-light);
+  }
+  .card:hover::before { transform: scaleX(1); }
+  .card-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .card-title { font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+  .card-title-it { font-size: 0.85rem; color: var(--muted); font-style: italic; margin-bottom: 1rem; font-weight: 500;}
+  .card p { font-size: 0.95rem; color: var(--muted); margin: 0; }
+
+  /* ── TABLE ── */
+  .table-wrap { overflow-x: auto; margin-top: 2.5rem; border-radius: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); background: var(--bg-surface);}
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  thead { background: var(--secondary-light); }
+  thead th { padding: 1.2rem; text-align: left; font-weight: 700; color: #1e3a8a; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; border-bottom: 2px solid #bfdbfe; }
+  tbody tr { border-bottom: 1px solid var(--border); transition: background .2s; }
+  tbody tr:hover { background: #f8fafc; }
+  tbody tr:last-child { border-bottom: none; }
+  td { padding: 1rem 1.2rem; vertical-align: top; color: var(--text); }
+  td strong { color: var(--primary-dark); display: block; margin-bottom: 0.3rem; font-weight: 700;}
+  td em { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+
+  /* ── PILLARS (hand method) ── */
+  .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; margin-top: 2rem; }
+  .pillar {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem 1.2rem;
+    text-align: center;
+    transition: all .3s;
+    box-shadow: var(--shadow-sm);
+  }
+  .pillar:nth-child(1) { border-bottom: 4px solid #3b82f6; }
+  .pillar:nth-child(2) { border-bottom: 4px solid #10b981; }
+  .pillar:nth-child(3) { border-bottom: 4px solid #f59e0b; }
+  .pillar:nth-child(4) { border-bottom: 4px solid #ef4444; }
+  .pillar:nth-child(5) { border-bottom: 4px solid #8b5cf6; }
+  .pillar:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+  .pillar-emoji { font-size: 2.5rem; margin-bottom: 0.8rem; }
+  .pillar-name { font-weight: 700; color: var(--text); margin-bottom: 0.3rem; font-size: 1.1rem; }
+  .pillar-it { font-size: 0.85rem; color: var(--muted); font-style: italic; margin-bottom: 0.8rem; }
+  .pillar p { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* ── RISK / OPP CHIPS ── */
+  .risk { color: #b91c1c; background: var(--danger-light); border: 1px solid #fecaca; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; display: inline-block; margin-bottom: 0.4rem;}
+  .opp  { color: #047857; background: var(--primary-light); border: 1px solid #a7f3d0; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.8rem; font-weight: 700; display: inline-block; margin-bottom: 0.4rem;}
+
+  /* ── QUOTES / HIGHLIGHTS ── */
+  .highlight-box {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border-left: 5px solid var(--accent);
+    border-radius: 8px 16px 16px 8px;
+    padding: 1.8rem 2rem;
+    margin: 2.5rem 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .highlight-box p { font-family: 'Poppins', serif; font-style: italic; font-weight: 600; font-size: 1.15rem; color: #b45309; margin: 0; }
+
+  /* ── LESSON PLAN ── */
+  .lesson-hours { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+  @media (max-width: 768px) { .lesson-hours { grid-template-columns: 1fr; } }
+  .lesson-hour {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .lesson-hour::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
+  }
+  .lesson-hour:nth-child(1)::before { background: var(--primary); }
+  .lesson-hour:nth-child(2)::before { background: var(--secondary); }
+  
+  .lesson-hour h3 { font-size: 1.4rem; color: var(--text); margin-bottom: 0.3rem; }
+  .lesson-hour .focus { font-size: 0.9rem; color: var(--muted); font-style: italic; margin-bottom: 1.5rem; font-weight: 500;}
+  .activity { display: flex; gap: 1rem; margin-bottom: 1.2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border); }
+  .activity:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .activity-time { font-size: 0.8rem; font-family: 'Poppins', sans-serif; font-weight: 700; color: var(--secondary); letter-spacing: 0.05em; white-space: nowrap; padding-top: 0.2rem; background: var(--secondary-light); padding: 0.3rem 0.6rem; border-radius: 6px; height: fit-content;}
+  .activity-desc { font-size: 0.95rem; color: var(--muted); }
+  .activity-desc strong { color: var(--text); display: block; margin-bottom: 0.2rem;}
+
+  /* ── FRASI PER LE INTERROGAZIONI ── */
+  #frasi { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .frasi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.8rem; margin-top: 2.5rem; }
+  .frasi-block {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: all .3s;
+    box-shadow: var(--shadow-sm);
+  }
+  .frasi-block:hover { border-color: var(--secondary); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .frasi-block h3 {
+    font-size: 1.1rem;
+    color: var(--secondary);
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px dashed var(--border);
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .frase-item {
+    display: flex; flex-direction: column; gap: 0.2rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .frase-item:last-child { border-bottom: none; }
+  .frase-en { font-size: 1rem; color: var(--text); font-weight: 600; }
+  .frase-it { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+  .frase-tip { font-size: 0.8rem; color: var(--primary-dark); margin-top: 0.3rem; background: var(--primary-light); display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: 500; width: fit-content;}
+
+  /* ── LINKERS ── */
+  .linkers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .linker-group {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.8rem;
+    transition: all .3s;
+    box-shadow: var(--shadow-sm);
+  }
+  .linker-group:hover { border-color: var(--primary); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .linker-group h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--primary);
+    padding: 0.4rem 1rem;
+    border-radius: 8px;
+    display: inline-block;
+    margin-bottom: 1.2rem;
+  }
+  .linker-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    gap: 0.5rem;
+  }
+  .linker-item:last-child { border-bottom: none; }
+  .linker-en { font-size: 0.95rem; color: var(--text); font-weight: 700; }
+  .linker-it { font-size: 0.85rem; color: var(--muted); }
+  .linker-example {
+    font-size: 0.85rem;
+    color: var(--primary-dark);
+    font-style: italic;
+    margin-top: 0.4rem;
+    padding: 0.5rem 0.8rem;
+    background: var(--primary-light);
+    border-radius: 6px;
+    margin-bottom: 0.6rem;
+  }
+
+  /* ── TIPS STRIP ── */
+  .tips-strip {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-radius: 16px;
+    padding: 2rem 2.5rem;
+    margin-top: 3rem;
+    color: white;
+    box-shadow: var(--shadow-md);
+  }
+  .tips-strip h3 { color: white; font-size: 1.3rem; margin-bottom: 1.2rem; }
+  .tips-list { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .tip-chip {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(4px);
+    border-radius: 20px;
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: white;
+  }
+  .tip-chip::before { content: "✓ "; color: #fef08a; font-weight: bold;}
+
+  /* ── LIST STYLE ── */
+  ul.styled-list { list-style: none; padding: 0; margin: 1.5rem 0; }
+  ul.styled-list li {
+    padding: 0.6rem 0 0.6rem 2rem;
+    position: relative;
+    color: var(--muted);
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--border);
+  }
+  ul.styled-list li:last-child { border-bottom: none; }
+  ul.styled-list li::before { 
+    content: "▸"; 
+    position: absolute; 
+    left: 0; 
+    color: var(--secondary); 
+    font-size: 1.2rem; 
+    font-weight: bold;
+    top: 0.4rem;
+  }
+  ul.styled-list li strong { color: var(--text); font-weight: 700; }
+
+  /* ── GLOSSARIO CHIPS ── */
+  .glossary { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .gloss-chip {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 1.2rem;
+    cursor: default;
+    transition: all .2s;
+    box-shadow: var(--shadow-sm);
+  }
+  .gloss-chip:hover { border-color: var(--primary); background: var(--primary-light); transform: translateY(-2px); }
+  .gloss-en { font-size: 0.95rem; font-weight: 700; color: var(--text); }
+  .gloss-it { font-size: 0.85rem; color: var(--muted); display: block; margin-top: 0.2rem;}
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0f172a;
+    color: white;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+  footer p { font-size: 0.9rem; color: #94a3b8; margin: 0; }
+  footer strong { color: #f8fafc; font-weight: 600;}
+  .footer-divider { width: 60px; height: 3px; background: var(--primary); margin: 0 auto 1.5rem auto; border-radius: 3px;}
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav .nav-links { display: none; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .frasi-grid { grid-template-columns: 1fr; }
+    .linkers-grid { grid-template-columns: 1fr; }
+    .hero { padding: 3rem 1rem; }
+    .tips-strip { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <span class="nav-brand">🌾 Digital Citizenship 4PA</span>
+  <ul class="nav-links">
+    <li><a href="#email">Email</a></li>
+    <li><a href="#identity">Identity</a></li>
+    <li><a href="#security">Security</a></li>
+    <li><a href="#cyberbullying">Cyberbullying</a></li>
+    <li><a href="#frasi">Frasi Utili</a></li>
+    <li><a href="#linkers">Linkers</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Educazione Civica · Classe 4PA · IIS Mendel</span>
+    <h1>Digital <em>Citizenship</em><br>in Agriculture</h1>
+    <p class="hero-sub">Cittadinanza Digitale nel Settore Agrario</p>
+    <div class="hero-meta">
+      <span class="hero-badge">📧 Professional Communication</span>
+      <span class="hero-badge">🔒 Data Security</span>
+      <span class="hero-badge">🌐 Digital Identity</span>
+      <span class="hero-badge">🛡️ Cybersafety</span>
+    </div>
+  </div>
+  <div class="hero-scroll">↓</div>
+</div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="container">
+    <p class="section-label">Introduction · Introduzione</p>
+    <h2 class="section-title">The Digital Agricultural Revolution</h2>
+    <p class="section-title-it">La Rivoluzione Digitale nel Settore Agrario</p>
+    <p>The integration of <span class="term" title="cittadinanza digitale">digital citizenship</span> <span class="term-it">cittadinanza digitale</span> within vocational agricultural education represents a critical evolution in the preparation of future farm managers, technicians, and entrepreneurs. As the agricultural industry undergoes a profound <span class="term" title="trasformazione digitale">digital transformation</span> <span class="term-it">trasformazione digitale</span>, characterized by the adoption of <span class="term" title="agricoltura di precisione">precision farming</span> <span class="term-it">agricoltura di precisione</span>, <span class="term" title="analisi di grandi dati">big data analytics</span> <span class="term-it">analisi dei grandi dati</span>, and global <span class="term" title="trasparenza della filiera">supply chain transparency</span> <span class="term-it">trasparenza della filiera</span>, the ability to navigate digital environments safely and professionally has become a <span class="term" title="competenza chiave">core competency</span> <span class="term-it">competenza chiave</span>.</p>
+
+    <div class="highlight-box">
+      <p>"The ability to navigate digital environments safely and professionally has transitioned from an auxiliary skill to a core competency for the modern agricultural professional."</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <div class="card-title">Netiquette</div>
+        <div class="card-title-it">Netiquette / Galateo Digitale</div>
+        <p>The social contract that adapts traditional codes of polite behaviour to online platforms — <em>il codice di comportamento digitale che regola le interazioni online.</em></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌱</div>
+        <div class="card-title">Precision Farming</div>
+        <div class="card-title-it">Agricoltura di Precisione</div>
+        <p>Technology-driven approach to optimise crop production using GPS, sensors and data — <em>approccio tecnologico per ottimizzare la produzione agricola con GPS e sensori.</em></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔗</div>
+        <div class="card-title">Supply Chain</div>
+        <div class="card-title-it">Filiera Produttiva</div>
+        <p>The sequence of processes from farm to consumer — <em>la sequenza di processi dalla produzione al consumatore finale.</em></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">👤</div>
+        <div class="card-title">Digital Ambassador</div>
+        <div class="card-title-it">Ambasciatore Digitale</div>
+        <p>A student who brings digital skills back to family farms and rural communities — <em>studente che porta le competenze digitali nelle aziende agricole familiari.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMAIL -->
+<section id="email">
+  <div class="container">
+    <p class="section-label">Unit 1 · Unità 1</p>
+    <h2 class="section-title">Professional Email Communication</h2>
+    <p class="section-title-it">La Comunicazione E-mail Professionale</p>
+
+    <p>Email remains the <strong>foundational pillar</strong> (<em>pilastro fondamentale</em>) of formal professional interaction in the agricultural community. Understanding the anatomy of an email is the first step toward professional maturity.</p>
+    <p>The efficacy of an email is largely determined by its <span class="term">subject line</span> <span class="term-it">oggetto</span>, which acts as a <em>gateway</em> (<em>porta d'accesso</em>) to the message. A blank or vague subject line is often perceived as unprofessional or even <span class="term">arrogant</span> <span class="term-it">arrogante/scortese</span>.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Email Component / Componente</th>
+            <th>Professional Standard / Norma Professionale</th>
+            <th>Agricultural Example / Esempio Agrario</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Subject Line</strong> <em>Oggetto</em></td>
+            <td>Clear, concise, and specific<br><em>Chiaro, conciso e specifico</em></td>
+            <td>Inquiry: Soil Analysis Results for Plot B - Green Valley Farm</td>
+          </tr>
+          <tr>
+            <td><strong>Salutation</strong> <em>Formula di apertura</em></td>
+            <td>Formal and respectful<br><em>Formale e rispettoso</em></td>
+            <td>Dear Dr. Aris, Agricultural Extension Officer,</td>
+          </tr>
+          <tr>
+            <td><strong>Message Body</strong> <em>Corpo del messaggio</em></td>
+            <td>Focused, purposeful, and brief<br><em>Focalizzato, intenzionale e breve</em></td>
+            <td>I am writing to request a quote for the maintenance of our automated harvesting system.</td>
+          </tr>
+          <tr>
+            <td><strong>Closing</strong> <em>Chiusura formale</em></td>
+            <td>Professional and standardised<br><em>Professionale e standardizzata</em></td>
+            <td>Sincerely / Best regards,</td>
+          </tr>
+          <tr>
+            <td><strong>Signature</strong> <em>Firma</em></td>
+            <td>Name, title, contact, branding<br><em>Nome, ruolo, contatti, azienda</em></td>
+            <td>Technical Lead, Ag-Tech Solutions Ltd.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--danger); background: var(--danger-light);">
+      <p style="color: var(--danger);">⚠️ The use of ALL CAPITALS is universally interpreted as <strong>yelling</strong> (<em>urlare</em>) and is a significant breach of <span class="term" style="color:#b91c1c; border-color:#fca5a5;">netiquette</span>. Emoticons and slang are only appropriate once a high degree of <span class="term" style="color:#b91c1c; border-color:#fca5a5;">rapport</span> <span class="term-it" style="background:#fef2f2; color:#b91c1c; border-color:#fca5a5;">confidenza/fiducia</span> has been established.</p>
+    </div>
+
+    <h3 style="font-family:'Poppins',serif; color:var(--text); margin: 3rem 0 1rem; font-size: 1.5rem;">Forums & Wikis · Forum e Wiki</h3>
+    <p>Collaborative platforms allow for the exchange of technical expertise and collective troubleshooting. Wiki etiquette requires participants to <strong>"assume good faith"</strong> (<em>presumere buona fede</em>) — believing all contributors work toward a high-quality outcome.</p>
+    <div class="table-wrap" style="margin-top:1.5rem;">
+      <table>
+        <thead>
+          <tr><th>Platform / Piattaforma</th><th>Primary Norm / Norma principale</th><th>Professional Benefit / Vantaggio professionale</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Discussion Forum</strong> <em>Forum di discussione</em></td>
+            <td>Search before asking; stay on topic<br><em>Cerca prima di chiedere; rimani in argomento</em></td>
+            <td>Rapid troubleshooting and networking<br><em>Risoluzione rapida dei problemi e networking</em></td>
+          </tr>
+          <tr>
+            <td><strong>Professional Wiki</strong> <em>Wiki professionale</em></td>
+            <td>Respect collective work; attribute sources<br><em>Rispetta il lavoro collettivo; cita le fonti</em></td>
+            <td>Building a shared repository of best practices<br><em>Costruire un archivio condiviso di buone pratiche</em></td>
+          </tr>
+          <tr>
+            <td><strong>Professional Blog</strong> <em>Blog professionale</em></td>
+            <td>Authentic storytelling; represent values<br><em>Racconto autentico; rappresenta i propri valori</em></td>
+            <td>Establishing thought leadership<br><em>Affermarsi come esperti del settore</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL IDENTITY -->
+<section id="identity">
+  <div class="container">
+    <p class="section-label">Unit 2 · Unità 2</p>
+    <h2 class="section-title">Digital Identity & the Digital Footprint</h2>
+    <p class="section-title-it">Identità Digitale e Impronta Digitale</p>
+
+    <p>For a fourth-year vocational student, a <span class="term">digital identity</span> <span class="term-it">identità digitale</span> is not merely a social profile but an <strong>economic asset</strong> (<em>risorsa economica</em>) that will influence career trajectory. This identity is formed through the accumulation of one's <span class="term">digital footprint</span> <span class="term-it">impronta digitale</span> — the trail of information left by every online action.</p>
+
+    <p>A digital footprint consists of both <strong>active</strong> and <strong>passive</strong> data points. <span class="term">Cookies</span> play a dual role: <span class="term">session cookies</span> <span class="term-it">cookie di sessione</span> are temporary files that facilitate navigation, while <span class="term">persistent cookies</span> <span class="term-it">cookie persistenti</span> collect identifying information over long periods.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Footprint Type / Tipo</th><th>Data Source / Fonte dati</th><th>Risk or Opportunity / Rischio o Opportunità</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Active</strong> <em>Attiva</em></td>
+            <td>Professional blog post on crop rotation<br><em>Post su blog professionale sulla rotazione delle colture</em></td>
+            <td><span class="opp">Opportunity</span> Establishing technical credibility<br><em>Affermare la credibilità tecnica</em></td>
+          </tr>
+          <tr>
+            <td><strong>Active</strong> <em>Attiva</em></td>
+            <td>Unprofessional comment on a public forum<br><em>Commento non professionale su forum pubblico</em></td>
+            <td><span class="risk">Risk</span> Long-term reputational damage<br><em>Danni reputazionali a lungo termine</em></td>
+          </tr>
+          <tr>
+            <td><strong>Passive</strong> <em>Passiva</em></td>
+            <td>Cookies from an e-commerce platform<br><em>Cookie da piattaforme di e-commerce</em></td>
+            <td><span class="risk">Risk</span> Targeted advertising and data profiling<br><em>Pubblicità mirata e profilazione dei dati</em></td>
+          </tr>
+          <tr>
+            <td><strong>Passive</strong> <em>Passiva</em></td>
+            <td>GPS location data from a tractor telematics system<br><em>Dati GPS dal sistema telematico del trattore</em></td>
+            <td><span class="opp">Opportunity</span> Operational efficiency and traceability<br><em>Efficienza operativa e tracciabilità</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:'Poppins',serif; color:var(--text); margin: 3rem 0 1rem; font-size: 1.5rem;">Best Practices for Managing Your Online Presence · Buone Pratiche per la Gestione della Presenza Online</h3>
+    <ul class="styled-list">
+      <li><strong>Privacy Audits</strong> <em>(Verifica della privacy)</em> — Regularly search your own name to identify publicly available information and delete content that does not align with professional goals. / <em>Cerca regolarmente il tuo nome per identificare informazioni disponibili pubblicamente.</em></li>
+      <li><strong>Granular Privacy Settings</strong> <em>(Impostazioni granulari della privacy)</em> — Use platform tools to restrict who can see posts and require approval for tags. / <em>Usa le impostazioni per controllare chi può vedere i tuoi post.</em></li>
+      <li><strong>Separation of Identities</strong> <em>(Separazione delle identità)</em> — Use pseudonyms for casual interactions; maintain a consistent branded identity for professional work. / <em>Usa pseudonimi per le interazioni casuali; mantieni un'identità coerente per il lavoro professionale.</em></li>
+      <li><strong>Value-driven Posting</strong> <em>(Pubblicazione orientata ai valori)</em> — Share content that demonstrates expertise aligned with the agricultural mission, such as sustainable practices or technical innovations. / <em>Condividi contenuti che dimostrano competenza, come pratiche sostenibili o innovazioni tecniche.</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security">
+  <div class="container">
+    <p class="section-label">Unit 3 · Unità 3</p>
+    <h2 class="section-title">Data Security & Ag-Tech Protection</h2>
+    <p class="section-title-it">Sicurezza dei Dati e Protezione delle Tecnologie Agrarie</p>
+
+    <p>As the agricultural sector increasingly relies on <span class="term">Ag-IoT</span> <span class="term-it">Internet delle Cose in Agricoltura</span> devices — such as soil moisture sensors (<em>sensori di umidità del suolo</em>), weather stations (<em>stazioni meteorologiche</em>), and GPS-guided machinery (<em>macchinari guidati da GPS</em>) — data security has become a critical concern for farm sustainability and national food security (<em>sicurezza alimentare nazionale</em>).</p>
+
+    <h3 style="font-family:'Poppins',serif; color:var(--primary-dark); margin: 2rem 0 0.5rem; font-size: 1.5rem;">The Hand Method · Il Metodo della Mano</h3>
+    <p style="color:var(--muted); font-style:italic; margin-bottom:1.5rem;">A mnemonic for the five core pillars of cybersecurity · Un metodo mnemonico per i cinque pilastri della cybersicurezza</p>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-emoji">☝️</div>
+        <div class="pillar-name">Confidentiality</div>
+        <div class="pillar-it">Riservatezza</div>
+        <p>Sensitive farm data is only accessible to authorised personnel. / <em>I dati sensibili dell'azienda sono accessibili solo al personale autorizzato.</em></p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-emoji">💍</div>
+        <div class="pillar-name">Integrity</div>
+        <div class="pillar-it">Integrità</div>
+        <p>Data (seeding rates, pesticide records) has not been tampered with. / <em>I dati non sono stati alterati o manomessi.</em></p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-emoji">👍</div>
+        <div class="pillar-name">Availability</div>
+        <div class="pillar-it">Disponibilità</div>
+        <p>Critical systems (irrigation, livestock controls) are operational when needed. / <em>I sistemi critici sono operativi quando necessario.</em></p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-emoji">🖕</div>
+        <div class="pillar-name">Adversarial Thinking</div>
+        <div class="pillar-it">Pensiero Avversariale</div>
+        <p>Anticipating how a malicious actor might exploit farm systems. / <em>Prevedere come un attore malintenzionato potrebbe sfruttare i sistemi aziendali.</em></p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-emoji">✋</div>
+        <div class="pillar-name">Defense in Depth</div>
+        <div class="pillar-it">Difesa a Strati</div>
+        <p>Multiple layers of security to protect the agricultural ecosystem. / <em>Più livelli di sicurezza per proteggere l'ecosistema agricolo.</em></p>
+      </div>
+    </div>
+
+    <h3 style="font-family:'Poppins',serif; color:var(--text); margin: 3rem 0 1rem; font-size: 1.5rem;">Encryption & Authentication · Crittografia e Autenticazione</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Security Tool / Strumento</th><th>Technical Function / Funzione tecnica</th><th>Agricultural Use Case / Caso d'uso agrario</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Symmetric Encryption</strong><em> Crittografia simmetrica</em></td>
+            <td>Same key for encryption/decryption<br><em>Stessa chiave per cifrare e decifrare</em></td>
+            <td>Securing data stored on a local farm server<br><em>Proteggere i dati sul server locale dell'azienda</em></td>
+          </tr>
+          <tr>
+            <td><strong>Asymmetric Encryption</strong><em> Crittografia asimmetrica</em></td>
+            <td>Different keys (public/private)<br><em>Chiavi diverse: pubblica e privata</em></td>
+            <td>Securely transmitting yield data to a consultant<br><em>Trasmettere in sicurezza i dati sulla resa a un consulente</em></td>
+          </tr>
+          <tr>
+            <td><strong>Digital Signatures</strong><em> Firme digitali</em></td>
+            <td>Verification of source and integrity<br><em>Verifica della fonte e dell'integrità</em></td>
+            <td>Ensuring soil sensor data has not been modified<br><em>Garantire che i dati del sensore del suolo non siano stati modificati</em></td>
+          </tr>
+          <tr>
+            <td><strong>MFA</strong><em> Autenticazione a più fattori</em></td>
+            <td>Multiple layers of identification<br><em>Più livelli di identificazione</em></td>
+            <td>Protecting access to a farm management platform<br><em>Proteggere l'accesso alla piattaforma di gestione aziendale</em></td>
+          </tr>
+          <tr>
+            <td><strong>Digital Certificates</strong><em> Certificati digitali</em></td>
+            <td>Identity proof for IoT devices<br><em>Prova di identità per dispositivi IoT</em></td>
+            <td>Authorising a drone to join the farm's network<br><em>Autorizzare un drone a connettersi alla rete aziendale</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="highlight-box" style="border-left-color: var(--danger); background: var(--danger-light);">
+      <p style="color: var(--danger);">⚠️ <strong>AI & Data Privacy:</strong> Never input <span class="term" style="color:#b91c1c; border-color:#fca5a5;">PII</span> <span class="term-it" style="background:#fef2f2; color:#b91c1c; border-color:#fca5a5;">Dati Personali Identificabili</span> (Personally Identifiable Information) into AI tools. AI models can use input data for machine learning and potentially expose sensitive farm information during a <span class="term" style="color:#b91c1c; border-color:#fca5a5;">data breach</span> <span class="term-it" style="background:#fef2f2; color:#b91c1c; border-color:#fca5a5;">violazione dei dati</span>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CYBERBULLYING -->
+<section id="cyberbullying">
+  <div class="container">
+    <p class="section-label">Unit 4 · Unità 4</p>
+    <h2 class="section-title">Cyberbullying & Digital Wellness</h2>
+    <p class="section-title-it">Cyberbullismo e Benessere Digitale</p>
+
+    <p><span class="term">Cyberbullying</span> <span class="term-it">cyberbullismo</span> is a complex issue involving targeted, persistent, and negative behaviour intended to <span class="term">demean</span> <span class="term-it">sminuire/umiliare</span>, intimidate, or harass an individual. Unlike traditional bullying, cyberbullying can follow a student home, occur at any time, and reach a global audience instantly.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Feature / Caratteristica</th><th>Cyberbullying / Cyberbullismo</th><th>Casual Argument / Lite occasionale</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Intent / Intenzione</strong></td>
+            <td>Deliberate desire to cause harm<br><em>Volontà deliberata di fare del male</em></td>
+            <td>Disagreement over a specific topic<br><em>Disaccordo su un argomento specifico</em></td>
+          </tr>
+          <tr>
+            <td><strong>Frequency / Frequenza</strong></td>
+            <td>Repeated and persistent<br><em>Ripetuto e persistente</em></td>
+            <td>Often a one-time occurrence<br><em>Spesso un episodio isolato</em></td>
+          </tr>
+          <tr>
+            <td><strong>Power Balance / Equilibrio di potere</strong></td>
+            <td>Imbalance (group vs. individual)<br><em>Squilibrio (gruppo contro individuo)</em></td>
+            <td>Equal status between participants<br><em>Status uguale tra i partecipanti</em></td>
+          </tr>
+          <tr>
+            <td><strong>Resolution / Risoluzione</strong></td>
+            <td>Difficult without intervention<br><em>Difficile senza intervento</em></td>
+            <td>Usually resolved through dialogue<br><em>Di solito risolta attraverso il dialogo</em></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="font-family:'Poppins',serif; color:var(--text); margin:3rem 0 1rem; font-size: 1.5rem;">Block, Report, Tell · Blocca, Segnala, Racconta</h3>
+    <p>Students should adopt an <strong>"upstander"</strong> (<em>chi interviene</em>) culture rather than remaining a <strong>"bystander"</strong> (<em>spettatore passivo</em>). The three-step response:</p>
+    <ul class="styled-list">
+      <li><strong>Block</strong> <em>(Blocca)</em> — Remove the bully's ability to contact you. / <em>Impedisci al bullo di contattarti.</em></li>
+      <li><strong>Report</strong> <em>(Segnala)</em> — Use platform tools to flag the abuse. / <em>Usa gli strumenti della piattaforma per segnalare l'abuso.</em></li>
+      <li><strong>Tell</strong> <em>(Racconta)</em> — Speak to a trusted adult immediately. / <em>Parla subito con un adulto di fiducia.</em></li>
+    </ul>
+
+    <h3 style="font-family:'Poppins',serif; color:var(--text); margin:3rem 0 1rem; font-size: 1.5rem;">Smartphone Addiction & the Dopamine Loop · Dipendenza da Smartphone e il Ciclo della Dopamina</h3>
+    <p>Smartphone addiction is driven by the <span class="term">dopamine loop</span> <span class="term-it">ciclo della dopamina</span> — where notifications, likes, and social interactions provide short-term rewards (<em>ricompense a breve termine</em>) that encourage compulsive device checking (<em>controllo compulsivo del dispositivo</em>).</p>
+    <p>For agricultural students, this addiction carries <strong>physical risks</strong>: distraction during the operation of <span class="term">heavy machinery</span> <span class="term-it">macchinari pesanti</span> or handling of <span class="term">hazardous chemicals</span> <span class="term-it">sostanze chimiche pericolose</span> can lead to serious accidents.</p>
+    <div class="cards-grid" style="margin-top:2rem;">
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Habit Experiments</div>
+        <div class="card-title-it">Esperimenti sulle Abitudini</div>
+        <p>Track the frequency of urges to check your phone during focused tasks. / <em>Registra quante volte senti l'impulso di controllare il telefono durante attività concentrate.</em></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📵</div>
+        <div class="card-title">Phone-Free Zones</div>
+        <div class="card-title-it">Zone Senza Smartphone</div>
+        <p>Designate specific areas (field, classroom, machinery area) as phone-free. / <em>Designa aree specifiche (campo, aula, area macchinari) senza telefono.</em></p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🧠</div>
+        <div class="card-title">Metacognition</div>
+        <div class="card-title-it">Metacognizione</div>
+        <p>The ability to reflect on and regulate your own digital habits and screen time. / <em>La capacità di riflettere e regolare le proprie abitudini digitali e il tempo davanti agli schermi.</em></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSON PLAN -->
+<section id="lesson">
+  <div class="container">
+    <p class="section-label">Lesson Plan · Piano della Lezione</p>
+    <h2 class="section-title">Two-Hour Civic Education Module</h2>
+    <p class="section-title-it">Modulo di Due Ore per l'Educazione Civica</p>
+    <div class="lesson-hours">
+      <div class="lesson-hour">
+        <h3>Hour 1 · Prima Ora</h3>
+        <p class="focus">📧 Professional Communication & Digital Norms<br><em>Comunicazione Professionale e Norme Digitali</em></p>
+        <div class="activity">
+          <div class="activity-time">10 MIN</div>
+          <div class="activity-desc"><strong>Ag-Tech Brainstorm · Brainstorming</strong><br>Students discuss how they use technology on home farms or during internships. <em>Gli studenti discutono come usano la tecnologia in azienda o durante i tirocini.</em></div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">25 MIN</div>
+          <div class="activity-desc"><strong>Email Rewrite Workshop · Laboratorio di Riscrittura Email</strong><br>In pairs, rewrite a "bad" email full of slang and typos as a professional inquiry to a machinery technician. <em>A coppie, riscrivere un'email "sbagliata" come comunicazione professionale.</em></div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">25 MIN</div>
+          <div class="activity-desc"><strong>Collaborative Netiquette · Netiquette Collaborativa</strong><br>Draft a response to a wiki disagreement using "civil disagreement" techniques, avoiding flaming. <em>Scrivere una risposta a un disaccordo su wiki usando tecniche di critica costruttiva.</em></div>
+        </div>
+      </div>
+      <div class="lesson-hour">
+        <h3>Hour 2 · Seconda Ora</h3>
+        <p class="focus">🔒 Digital Identity, Safety & Security<br><em>Identità Digitale, Sicurezza e Protezione dei Dati</em></p>
+        <div class="activity">
+          <div class="activity-time">20 MIN</div>
+          <div class="activity-desc"><strong>Social Sleuth Investigation · Indagine sull'Impronta Digitale</strong><br>Students analyse sample social media profiles to see how combined data points can reveal sensitive farm information. <em>Analizzare profili social campione per scoprire informazioni sensibili sull'azienda.</em></div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">20 MIN</div>
+          <div class="activity-desc"><strong>Cyberbullying Roleplay · Gioco di Ruolo sul Cyberbullismo</strong><br>Roleplay responses to image-based abuse or exclusionary group chats, developing intervention strategies. <em>Simulare risposte ad abusi basati su immagini, sviluppare strategie di intervento.</em></div>
+        </div>
+        <div class="activity">
+          <div class="activity-time">20 MIN</div>
+          <div class="activity-desc"><strong>Ag-Cybersecurity Briefing · Briefing sulla Cybersicurezza Agraria</strong><br>Technical demonstration of symmetric vs. asymmetric encryption using the "mailbox" analogy. Learn how to enable MFA on farm management accounts. <em>Dimostrazione tecnica della crittografia usando l'analogia della cassetta postale.</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOSSARY -->
+<section id="glossary">
+  <div class="container">
+    <p class="section-label">Reference · Riferimento</p>
+    <h2 class="section-title">Key Vocabulary</h2>
+    <p class="section-title-it">Vocabolario Chiave — Termini Inglese / Italiano</p>
+    <div class="glossary">
+      <div class="gloss-chip"><span class="gloss-en">Digital Citizenship</span><span class="gloss-it">Cittadinanza Digitale</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Netiquette</span><span class="gloss-it">Galateo Digitale</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Digital Footprint</span><span class="gloss-it">Impronta Digitale</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Digital Identity</span><span class="gloss-it">Identità Digitale</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Precision Farming</span><span class="gloss-it">Agricoltura di Precisione</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Big Data Analytics</span><span class="gloss-it">Analisi dei Grandi Dati</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Supply Chain</span><span class="gloss-it">Filiera Produttiva</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Core Competency</span><span class="gloss-it">Competenza Chiave</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Session Cookie</span><span class="gloss-it">Cookie di Sessione</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Persistent Cookie</span><span class="gloss-it">Cookie Persistente</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Privacy Audit</span><span class="gloss-it">Verifica della Privacy</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Data Breach</span><span class="gloss-it">Violazione dei Dati</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Encryption</span><span class="gloss-it">Crittografia</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Symmetric Encryption</span><span class="gloss-it">Crittografia Simmetrica</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Asymmetric Encryption</span><span class="gloss-it">Crittografia Asimmetrica</span></div>
+      <div class="gloss-chip"><span class="gloss-en">MFA</span><span class="gloss-it">Autenticazione a più Fattori</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Digital Certificate</span><span class="gloss-it">Certificato Digitale</span></div>
+      <div class="gloss-chip"><span class="gloss-en">IoT (Ag-IoT)</span><span class="gloss-it">Internet delle Cose in Agricoltura</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Cyberbullying</span><span class="gloss-it">Cyberbullismo</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Upstander</span><span class="gloss-it">Chi Interviene (in difesa della vittima)</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Bystander</span><span class="gloss-it">Spettatore Passivo</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Dopamine Loop</span><span class="gloss-it">Ciclo della Dopamina</span></div>
+      <div class="gloss-chip"><span class="gloss-en">PII</span><span class="gloss-it">Dati Personali Identificabili</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Digital Divide</span><span class="gloss-it">Divario Digitale</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Digital Ambassador</span><span class="gloss-it">Ambasciatore Digitale</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Telematics</span><span class="gloss-it">Telematica</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Traceability</span><span class="gloss-it">Tracciabilità</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Flaming</span><span class="gloss-it">Aggressività Online (in forum/chat)</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Metacognition</span><span class="gloss-it">Metacognizione</span></div>
+      <div class="gloss-chip"><span class="gloss-en">Digital Wellness</span><span class="gloss-it">Benessere Digitale</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRASI PER LE INTERROGAZIONI -->
+<section id="frasi">
+  <div class="container">
+    <p class="section-label">Study Tool · Strumento di Studio</p>
+    <h2 class="section-title">Useful Phrases for Oral Exams</h2>
+    <p class="section-title-it">Frasi Utili per le Interrogazioni Orali</p>
+    <p style="color:var(--muted); margin-bottom:1rem;">These phrases work for <em>any</em> topic in this module — learn them once, use them always! / <em>Queste frasi vanno bene per qualsiasi argomento del modulo — imparale una volta, usale sempre!</em></p>
+
+    <div class="frasi-grid">
+
+      <div class="frasi-block">
+        <h3>🚀 Starting Your Answer</h3>
+        <div class="frase-item">
+          <span class="frase-en">The topic I'm going to talk about is…</span>
+          <span class="frase-it">L'argomento di cui parlerò è…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">This topic deals with / is about…</span>
+          <span class="frase-it">Questo argomento riguarda…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">First of all, it's important to understand that…</span>
+          <span class="frase-it">Prima di tutto, è importante capire che…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">To begin with, I would like to explain the concept of…</span>
+          <span class="frase-it">Per iniziare, vorrei spiegare il concetto di…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">In today's digital age, [topic] plays a crucial role…</span>
+          <span class="frase-it">Nell'era digitale di oggi, [argomento] svolge un ruolo cruciale…</span>
+          <span class="frase-tip">💡 Ottima apertura per qualsiasi unità del modulo</span>
+        </div>
+      </div>
+
+      <div class="frasi-block">
+        <h3>📖 Defining & Explaining</h3>
+        <div class="frase-item">
+          <span class="frase-en">… can be defined as…</span>
+          <span class="frase-it">… può essere definito come…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">… refers to the process / practice of…</span>
+          <span class="frase-it">… si riferisce al processo / alla pratica di…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">In other words, … means that…</span>
+          <span class="frase-it">In altre parole, … significa che…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">The term … indicates / describes…</span>
+          <span class="frase-it">Il termine … indica / descrive…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">There are two main types of …, namely … and …</span>
+          <span class="frase-it">Ci sono due tipi principali di …, cioè … e …</span>
+          <span class="frase-tip">💡 Perfetta per encryption, footprint, cookies…</span>
+        </div>
+      </div>
+
+      <div class="frasi-block">
+        <h3>⚖️ Comparing & Contrasting</h3>
+        <div class="frase-item">
+          <span class="frase-en">Unlike …, … tends to…</span>
+          <span class="frase-it">A differenza di …, … tende a…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">While … focuses on …, … is concerned with…</span>
+          <span class="frase-it">Mentre … si concentra su …, … riguarda…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">Both … and … share the characteristic of…</span>
+          <span class="frase-it">Sia … che … condividono la caratteristica di…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">The main difference between … and … is…</span>
+          <span class="frase-it">La principale differenza tra … e … è…</span>
+          <span class="frase-tip">💡 Usa per cyberbullying vs casual argument, symmetric vs asymmetric…</span>
+        </div>
+      </div>
+
+      <div class="frasi-block">
+        <h3>🌾 Linking to Agriculture</h3>
+        <div class="frase-item">
+          <span class="frase-en">In the agricultural sector, this is particularly relevant because…</span>
+          <span class="frase-it">Nel settore agrario, questo è particolarmente rilevante perché…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">For a farm manager, … represents both a challenge and an opportunity.</span>
+          <span class="frase-it">Per un responsabile aziendale, … rappresenta sia una sfida che un'opportunità.</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">A practical example in farming would be…</span>
+          <span class="frase-it">Un esempio pratico in agricoltura potrebbe essere…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">This can have a direct impact on food security / traceability / productivity.</span>
+          <span class="frase-it">Questo può avere un impatto diretto sulla sicurezza alimentare / tracciabilità / produttività.</span>
+          <span class="frase-tip">💡 Chiudi sempre con il collegamento al settore agrario per un voto più alto!</span>
+        </div>
+      </div>
+
+      <div class="frasi-block">
+        <h3>💡 Giving Your Opinion</h3>
+        <div class="frase-item">
+          <span class="frase-en">In my opinion / From my point of view…</span>
+          <span class="frase-it">Secondo me / Dal mio punto di vista…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">I believe that … is essential / crucial / problematic because…</span>
+          <span class="frase-it">Credo che … sia essenziale / cruciale / problematico perché…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">I think that students / farmers should…</span>
+          <span class="frase-it">Penso che gli studenti / gli agricoltori dovrebbero…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">It seems to me that the most important aspect is…</span>
+          <span class="frase-it">Mi sembra che l'aspetto più importante sia…</span>
+        </div>
+      </div>
+
+      <div class="frasi-block">
+        <h3>🏁 Concluding</h3>
+        <div class="frase-item">
+          <span class="frase-en">To sum up / In conclusion, …</span>
+          <span class="frase-it">In sintesi / In conclusione, …</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">All in all, it is clear that …</span>
+          <span class="frase-it">Tutto sommato, è chiaro che …</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">The key takeaway from this topic is…</span>
+          <span class="frase-it">Il messaggio principale di questo argomento è…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">This shows how important digital literacy is for the future of agriculture.</span>
+          <span class="frase-it">Questo dimostra quanto sia importante la competenza digitale per il futuro dell'agricoltura.</span>
+          <span class="frase-tip">💡 Frase di chiusura universale — funziona sempre!</span>
+        </div>
+      </div>
+
+      <div class="frasi-block">
+        <h3>🆘 Buying Time</h3>
+        <div class="frase-item">
+          <span class="frase-en">That's a good question. Let me think about it for a moment…</span>
+          <span class="frase-it">È una buona domanda. Lasciami pensare un momento…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">If I remember correctly, …</span>
+          <span class="frase-it">Se ricordo bene, …</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">I'm not entirely sure, but I think that…</span>
+          <span class="frase-it">Non ne sono del tutto sicuro/a, ma penso che…</span>
+        </div>
+        <div class="frase-item">
+          <span class="frase-en">Could you please repeat the question?</span>
+          <span class="frase-it">Potrebbe ripetere la domanda, per favore?</span>
+          <span class="frase-tip">💡 Meglio chiedere che rispondere male!</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tips-strip" style="background: linear-gradient(135deg, var(--secondary), #2563eb); margin-top: 3.5rem;">
+      <h3>🎯 Golden Rules for Oral Exams · Regole d'Oro per le Interrogazioni</h3>
+      <div class="tips-list">
+        <span class="tip-chip">Always use the technical vocabulary</span>
+        <span class="tip-chip">Link everything to agriculture</span>
+        <span class="tip-chip">Give at least one concrete example</span>
+        <span class="tip-chip">Use a linker before every new idea</span>
+        <span class="tip-chip">Don't translate word-by-word from Italian</span>
+        <span class="tip-chip">End with a clear conclusion</span>
+        <span class="tip-chip">Speak slowly and clearly</span>
+        <span class="tip-chip">It's OK to say "I'm not sure, but…"</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINKERS -->
+<section id="linkers">
+  <div class="container">
+    <p class="section-label">Speaking Tool · Strumento per il Parlato</p>
+    <h2 class="section-title">Linkers for Oral Use</h2>
+    <p class="section-title-it">Connettivi per l'Orale — Come Collegare le Idee</p>
+    <p style="color:var(--muted); margin-bottom:2.5rem;">Use these linkers to make your spoken English flow naturally and sound professional. / <em>Usa questi connettivi per rendere il tuo inglese orale fluido e professionale.</em></p>
+
+    <div class="linkers-grid">
+
+      <div class="linker-group">
+        <h3>➕ Adding / Aggiungere</h3>
+        <div class="linker-item"><span class="linker-en">Furthermore,</span><span class="linker-it">Inoltre,</span></div>
+        <div class="linker-example">Furthermore, encryption protects data from unauthorized access.</div>
+        <div class="linker-item"><span class="linker-en">In addition,</span><span class="linker-it">In aggiunta,</span></div>
+        <div class="linker-item"><span class="linker-en">Moreover,</span><span class="linker-it">Inoltre / Peraltro,</span></div>
+        <div class="linker-example">Moreover, digital footprints can affect your career.</div>
+        <div class="linker-item"><span class="linker-en">What is more,</span><span class="linker-it">E per di più,</span></div>
+        <div class="linker-item"><span class="linker-en">Also,</span><span class="linker-it">Anche,</span></div>
+        <div class="linker-item"><span class="linker-en">Not only … but also …</span><span class="linker-it">Non solo … ma anche …</span></div>
+      </div>
+
+      <div class="linker-group">
+        <h3>↔️ Contrasting / Contrastare</h3>
+        <div class="linker-item"><span class="linker-en">However,</span><span class="linker-it">Tuttavia,</span></div>
+        <div class="linker-example">However, passive data is collected without the user's knowledge.</div>
+        <div class="linker-item"><span class="linker-en">On the other hand,</span><span class="linker-it">D'altra parte,</span></div>
+        <div class="linker-item"><span class="linker-en">Nevertheless,</span><span class="linker-it">Nondimeno,</span></div>
+        <div class="linker-item"><span class="linker-en">Although / Even though,</span><span class="linker-it">Sebbene / Anche se,</span></div>
+        <div class="linker-example">Although cookies improve user experience, they also create risks.</div>
+        <div class="linker-item"><span class="linker-en">While …,</span><span class="linker-it">Mentre …,</span></div>
+        <div class="linker-item"><span class="linker-en">In contrast,</span><span class="linker-it">Al contrario,</span></div>
+      </div>
+
+      <div class="linker-group">
+        <h3>📋 Sequencing / Sequenza</h3>
+        <div class="linker-item"><span class="linker-en">First of all,</span><span class="linker-it">Prima di tutto,</span></div>
+        <div class="linker-item"><span class="linker-en">To begin with,</span><span class="linker-it">Per cominciare,</span></div>
+        <div class="linker-item"><span class="linker-en">Then / After that,</span><span class="linker-it">Poi / Dopodiché,</span></div>
+        <div class="linker-example">First of all, block the user. Then, report the content. Finally, tell an adult.</div>
+        <div class="linker-item"><span class="linker-en">Subsequently,</span><span class="linker-it">Successivamente,</span></div>
+        <div class="linker-item"><span class="linker-en">Finally,</span><span class="linker-it">Infine,</span></div>
+        <div class="linker-item"><span class="linker-en">As a final point,</span><span class="linker-it">Come punto finale,</span></div>
+      </div>
+
+      <div class="linker-group">
+        <h3>🎯 Cause & Effect / Causa ed Effetto</h3>
+        <div class="linker-item"><span class="linker-en">As a result,</span><span class="linker-it">Di conseguenza,</span></div>
+        <div class="linker-example">As a result, the farmer's data was exposed to hackers.</div>
+        <div class="linker-item"><span class="linker-en">Therefore,</span><span class="linker-it">Quindi / Pertanto,</span></div>
+        <div class="linker-item"><span class="linker-en">Consequently,</span><span class="linker-it">Di conseguenza,</span></div>
+        <div class="linker-item"><span class="linker-en">Because of this,</span><span class="linker-it">Per questo motivo,</span></div>
+        <div class="linker-item"><span class="linker-en">This leads to …</span><span class="linker-it">Questo porta a …</span></div>
+        <div class="linker-example">The dopamine loop leads to compulsive phone checking.</div>
+        <div class="linker-item"><span class="linker-en">Due to …</span><span class="linker-it">A causa di …</span></div>
+      </div>
+
+      <div class="linker-group">
+        <h3>💬 Giving Examples / Esempi</h3>
+        <div class="linker-item"><span class="linker-en">For example,</span><span class="linker-it">Per esempio,</span></div>
+        <div class="linker-item"><span class="linker-en">For instance,</span><span class="linker-it">Ad esempio,</span></div>
+        <div class="linker-example">For instance, GPS data from a tractor can reveal the farm's location.</div>
+        <div class="linker-item"><span class="linker-en">Such as …</span><span class="linker-it">Come …</span></div>
+        <div class="linker-item"><span class="linker-en">In particular,</span><span class="linker-it">In particolare,</span></div>
+        <div class="linker-item"><span class="linker-en">A good example of this is …</span><span class="linker-it">Un buon esempio di questo è …</span></div>
+        <div class="linker-item"><span class="linker-en">This can be seen in …</span><span class="linker-it">Questo si vede in …</span></div>
+      </div>
+
+      <div class="linker-group">
+        <h3>✅ Summarising / Riepilogare</h3>
+        <div class="linker-item"><span class="linker-en">In conclusion,</span><span class="linker-it">In conclusione,</span></div>
+        <div class="linker-item"><span class="linker-en">To sum up,</span><span class="linker-it">In sintesi,</span></div>
+        <div class="linker-example">To sum up, digital citizenship is essential for modern farm professionals.</div>
+        <div class="linker-item"><span class="linker-en">All in all,</span><span class="linker-it">Tutto sommato,</span></div>
+        <div class="linker-item"><span class="linker-en">In short,</span><span class="linker-it">In breve,</span></div>
+        <div class="linker-item"><span class="linker-en">Overall,</span><span class="linker-it">Complessivamente,</span></div>
+        <div class="linker-item"><span class="linker-en">It is clear that …</span><span class="linker-it">È chiaro che …</span></div>
+      </div>
+
+    </div>
+
+    <div class="tips-strip" style="margin-top:3.5rem;">
+      <h3>📣 How to Sound Fluent · Come Sembrare Fluente</h3>
+      <div class="tips-list">
+        <span class="tip-chip">Start every new idea with a linker</span>
+        <span class="tip-chip">Never say "and… and… and…"</span>
+        <span class="tip-chip">Use "However," to show you know both sides</span>
+        <span class="tip-chip">"For instance" sounds more natural than "for example"</span>
+        <span class="tip-chip">End your answer with "In conclusion,"</span>
+        <span class="tip-chip">Pause after a linker — don't rush</span>
+        <span class="tip-chip">"Furthermore," = ottimo per aggiungere un punto importante</span>
+        <span class="tip-chip">Sequencing linkers = perfect for describing processes</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-divider"></div>
+  <p><strong>Pagina creata dal prof. Crespi per l'IIS MENDEL - Villa Cortese (MI)</strong></p>
+  <p style="margin-top:0.5rem; font-size:0.85rem; color: #cbd5e1;">Educazione Civica · Classe 4PA · Settore Agrario · Anno Scolastico 2025/26</p>
+</footer>
+
+</body>
+</html>
